@@ -1,0 +1,45 @@
+#Disabling it as it's identical to simple-suite. but felt like keeping it to stay true to the source of how catawikie works I believe.
+#name: Auto run simple suite with reusable setup
+#
+#on:
+#  pull_request:
+#    branches: [main]
+#  workflow_dispatch:
+#
+#jobs:
+#  run-simple-suite:
+#    timeout-minutes: 15
+#    runs-on: ubuntu-latest
+#    steps:
+#      - name: Checkout code
+#        uses: actions/checkout@v4
+#
+#      - name: Set up Node.js and Playwright
+#        uses: ./.github/actions/setup-playwright
+#
+#      - name: Run simple suite
+#        run: yarn playwright test --project=chromium --grep @smoke
+#
+#      - name: Upload test results
+#        if: ${{ !cancelled() }}
+#        uses: actions/upload-artifact@v4
+#        with:
+#          name: simple-suite-results-${{ github.run_id }}
+#          path: playwright-report/
+#          retention-days: 7
+#
+#  post-slack-notification-started:
+#    uses: ./.github/workflows/slack-notification.yaml
+#    with:
+#      job_status: started
+#    secrets:
+#      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+#
+#  post-slack-notification-results:
+#    needs: run-simple-suite
+#    if: always()
+#    uses: ./.github/workflows/slack-notification.yaml
+#    with:
+#      job_status: ${{ needs.run-simple-suite.result }}
+#    secrets:
+#      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

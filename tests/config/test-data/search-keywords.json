@@ -1,0 +1,12 @@
+{
+  "smoke": ["train"],
+  "regression": ["train", "watch", "art", "rolex"],
+  "edgeCases": {
+    "specialCharacters": ["!@#$%^&*()_+{}[]|:;\"'<>,.?/\\`~"],
+    "unicode": ["café 你好 ™"]
+  },
+  "negative": {
+    "whitespaceOnly": ["   ", "\t", "\n"],
+    "noResultsSeeds": ["definitely-not-a-real-catawiki-term"]
+  }
+}
