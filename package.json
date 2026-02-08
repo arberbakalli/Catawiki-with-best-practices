@@ -1,0 +1,47 @@
+{
+  "name": "catawiki-automation",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript automation for the Catawiki QA assignment",
+  "author": "Arber Bakalli",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.20.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "test": "npx playwright test",
+    "test:ui": "npx playwright test --ui",
+    "test:debug": "npx playwright test --debug",
+    "test:headed": "npx playwright test --headed",
+    "test:smoke": "npx playwright test --grep @smoke",
+    "test:regression": "npx playwright test --grep @regression",
+    "test:edge-cases": "npx playwright test --grep @edge-cases",
+    "test:negative": "npx playwright test --grep @negative",
+    "test:experimental": "npx playwright test --grep @experimental",
+    "report": "npx playwright show-report",
+    "format": "npx prettier --write \"**/*.{ts,json,md}\"",
+    "format:check": "npx prettier --check \"**/*.{ts,json,md}\"",
+    "lint": "npx eslint . --ext .ts",
+    "lint:fix": "npx eslint . --ext .ts --fix",
+    "typecheck": "npx tsc --noEmit",
+    "validate": "npm run typecheck && npm run lint && npm run format:check",
+    "validate:fix": "npm run format && npm run lint:fix && npm run typecheck"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "~1.55.0",
+    "@types/node": "^25.0.9",
+    "@typescript-eslint/eslint-plugin": "^8.54.0",
+    "@typescript-eslint/parser": "^8.54.0",
+    "axe-core": "^4.11.1",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-playwright": "^1.8.3",
+    "prettier": "^3.0.0",
+    "typescript": "~5.9.2",
+    "typescript-eslint": "^8.54.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.4"
+  }
+}

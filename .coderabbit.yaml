@@ -1,0 +1,14 @@
+reviews:
+  profile: 'assertive'
+  auto_review:
+    enabled: true
+    drafts: false
+  suggested_labels: false
+  collapse_walkthrough: false
+  path_filters:
+    - 'src/**'
+    - 'tests/**'
+    - '!**/*.md'
+
+chat:
+  auto_reply: true
