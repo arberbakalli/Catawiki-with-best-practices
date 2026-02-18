@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
-import { LotDetails } from './LotDetails.ts';
-import { BasePage } from './BasePage.ts';
+import { LotDetails } from './LotDetails';
+import { BasePage } from './BasePage';
 
 export class LotPage extends BasePage {
   private readonly lotTitle: Locator;
